@@ -289,7 +289,7 @@ def main():
         samples[nhead] = generate(model, "the", temperature=1.0)
         print(f"ИТОГ {tag}: val loss {val_loss:.4f}, ppl {ppl:.1f}, "
               f"время {spent:.1f} с")
-        show_text(f"{tag}, T=1.0", samples[seq_len])
+        show_text(f"{tag}, T=1.0", samples[nhead])
 
     best_head = min(heads_results, key=heads_results.get)
     print(f"\nЛучшее число головок: {best_head}")
